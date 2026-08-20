@@ -1,0 +1,2658 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Panggung Batik — Mengenal Kesan Ruang</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --mori:#F1E7D2;
+    --mori-2:#E8D9BC;
+    --sogan:#7B4B27;
+    --sogan-dark:#4F3018;
+    --wedel:#2E4A5E;
+    --wedel-2:#40667F;
+    --sindur:#C1440E;
+    --gold:#C89B3C;
+    --ink:#3A2A1B;
+    --paper:#FFFDF7;
+    --ok:#3E7A4C;
+    --bad:#B23A2E;
+    --shadow:0 12px 35px rgba(58,42,27,.16);
+    --radius:20px;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Nunito',sans-serif;
+    color:var(--ink);
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(200,155,60,.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(46,74,94,.13),
+            transparent 40%
+        ),
+        var(--mori);
+
+    padding-bottom:50px;
+}
+
+button{
+    font-family:inherit;
+}
+
+h1,h2,h3{
+    font-family:'Fredoka',sans-serif;
+}
+
+.wrap{
+    width:min(920px,calc(100% - 32px));
+    margin:auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    position:relative;
+    overflow:hidden;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            180deg,
+            var(--wedel),
+            var(--wedel-2) 65%,
+            var(--sogan)
+        );
+
+    border-bottom:6px solid var(--gold);
+
+    padding:40px 0 90px;
+}
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    opacity:.08;
+
+    background-image:
+        radial-gradient(circle,white 1px,transparent 1px);
+
+    background-size:20px 20px;
+
+    pointer-events:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:7px 14px;
+
+    border-radius:999px;
+
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.3);
+
+    font-family:'Fredoka';
+    font-weight:600;
+    font-size:13px;
+}
+
+.hero h1{
+    font-size:clamp(30px,6vw,48px);
+    line-height:1.08;
+    margin:18px 0 12px;
+}
+
+.hero p{
+    max-width:620px;
+    font-size:16px;
+    line-height:1.65;
+    opacity:.92;
+}
+
+.hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.hero-btn{
+    border:0;
+    padding:10px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:800;
+    background:white;
+    color:var(--sogan-dark);
+    transition:.2s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-2px);
+}
+
+.hero-stage{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:170px;
+    pointer-events:none;
+}
+
+.hero-layer{
+    position:absolute;
+    left:50%;
+    bottom:-15px;
+    transform:translateX(-50%);
+}
+
+.hero-motifs{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:30px;
+}
+
+.hero-motifs svg{
+    width:65px;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+section{
+    padding:48px 0;
+}
+
+.section-head{
+    max-width:650px;
+    margin-bottom:25px;
+}
+
+.kicker{
+    display:block;
+    margin-bottom:6px;
+
+    color:var(--sindur);
+
+    font-family:'Fredoka';
+    font-size:13px;
+    font-weight:700;
+
+    letter-spacing:.07em;
+    text-transform:uppercase;
+}
+
+.section-head h2{
+    margin:0;
+    color:var(--sogan-dark);
+    font-size:clamp(24px,4vw,32px);
+}
+
+.section-head p{
+    line-height:1.65;
+    opacity:.82;
+}
+
+
+/* =========================================================
+   LEARNING CARDS
+========================================================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+
+    padding:20px;
+
+    border-radius:var(--radius);
+
+    background:var(--paper);
+
+    box-shadow:var(--shadow);
+
+    border-top:6px solid var(--sogan);
+
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card.tengah{
+    border-top-color:var(--wedel);
+}
+
+.card.belakang{
+    border-top-color:var(--gold);
+}
+
+.card-icon{
+    font-size:35px;
+    margin-bottom:8px;
+}
+
+.card h3{
+    margin:0 0 8px;
+    font-size:19px;
+}
+
+.card p{
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+    opacity:.82;
+}
+
+.distance-bar{
+    height:8px;
+    margin-top:16px;
+    border-radius:20px;
+    background:var(--mori-2);
+    overflow:hidden;
+}
+
+.distance-bar span{
+    display:block;
+    height:100%;
+    border-radius:inherit;
+}
+
+.depan .distance-bar span{
+    width:100%;
+    background:var(--sindur);
+}
+
+.tengah .distance-bar span{
+    width:65%;
+    background:var(--wedel);
+}
+
+.belakang .distance-bar span{
+    width:35%;
+    background:var(--gold);
+}
+
+
+/* =========================================================
+   CONCEPT INFO
+========================================================= */
+
+.concept-box{
+    margin-top:20px;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(123,75,39,.08),
+            rgba(46,74,94,.08)
+        );
+
+    border:1px solid rgba(123,75,39,.15);
+}
+
+.concept-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.concept-item{
+    padding:15px;
+    border-radius:14px;
+    background:rgba(255,255,255,.55);
+}
+
+.concept-item strong{
+    display:block;
+    margin-bottom:5px;
+    font-family:'Fredoka';
+}
+
+
+/* =========================================================
+   STUDIO
+========================================================= */
+
+.studio{
+    padding:22px;
+
+    background:var(--paper);
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow);
+
+    border:1px solid rgba(123,75,39,.15);
+}
+
+.studio-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.studio-top h3{
+    margin:0;
+    font-size:20px;
+    color:var(--sogan-dark);
+}
+
+.studio-top p{
+    margin:5px 0 0;
+    font-size:13px;
+    opacity:.72;
+}
+
+.reset-btn{
+    padding:8px 16px;
+
+    border:1.5px solid var(--sogan);
+    border-radius:999px;
+
+    background:transparent;
+    color:var(--sogan-dark);
+
+    cursor:pointer;
+    font-weight:800;
+
+    transition:.2s;
+}
+
+.reset-btn:hover{
+    background:var(--sogan);
+    color:white;
+}
+
+
+/* =========================================================
+   MOTIF TRAY
+========================================================= */
+
+.tray-title{
+    margin-top:20px;
+    margin-bottom:8px;
+
+    font-family:'Fredoka';
+    font-size:14px;
+    color:var(--sogan-dark);
+}
+
+.tray{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+
+    padding:12px;
+    margin-bottom:16px;
+
+    border-radius:16px;
+
+    background:var(--mori-2);
+}
+
+.motif-btn{
+    width:72px;
+    min-height:78px;
+
+    padding:8px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    gap:4px;
+
+    border:2px solid transparent;
+    border-radius:13px;
+
+    background:var(--paper);
+    color:var(--ink);
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.motif-btn svg{
+    width:38px;
+    height:38px;
+}
+
+.motif-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 7px 15px rgba(0,0,0,.12);
+}
+
+.motif-btn.selected{
+    border-color:var(--sindur);
+
+    box-shadow:
+        0 0 0 3px rgba(193,68,14,.16);
+}
+
+
+/* =========================================================
+   STAGE
+========================================================= */
+
+.stage{
+    position:relative;
+
+    height:340px;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    border:2px dashed rgba(123,75,39,.35);
+
+    background:
+        linear-gradient(
+            180deg,
+            #EFE3C8 0%,
+            #E7D6AE 50%,
+            #D9C495 100%
+        );
+}
+
+.stage::after{
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+    bottom:0;
+
+    height:2px;
+
+    background:rgba(79,48,24,.2);
+}
+
+.zone{
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    cursor:crosshair;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.zone-belakang{
+    top:0;
+    height:33%;
+
+    background:rgba(46,74,94,.06);
+}
+
+.zone-tengah{
+    top:33%;
+    height:34%;
+
+    background:rgba(123,75,39,.05);
+}
+
+.zone-depan{
+    top:67%;
+    height:33%;
+
+    background:rgba(193,68,14,.06);
+}
+
+.zone:hover{
+    outline:2px solid rgba(193,68,14,.45);
+    outline-offset:-2px;
+}
+
+.zone-label{
+    position:absolute;
+
+    top:9px;
+    left:10px;
+
+    padding:4px 9px;
+
+    border-radius:8px;
+
+    background:rgba(255,255,255,.72);
+
+    font-family:'Fredoka';
+    font-size:11px;
+
+    color:var(--sogan-dark);
+
+    pointer-events:none;
+}
+
+.zone-hint{
+    opacity:.28;
+
+    font-family:'Fredoka';
+    font-size:14px;
+
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   PLACED MOTIF
+========================================================= */
+
+.placed-motif{
+    position:absolute;
+
+    z-index:5;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    cursor:pointer;
+
+    transform-origin:center bottom;
+
+    animation:pop .3s ease;
+
+    transition:.2s;
+}
+
+.placed-motif:hover{
+    filter:brightness(1.15);
+    transform:scale(1.08) !important;
+}
+
+.placed-motif svg{
+    width:100%;
+    height:100%;
+}
+
+@keyframes pop{
+
+    from{
+        transform:scale(.2);
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+.delete-tip{
+    margin-top:8px;
+
+    font-size:12px;
+    opacity:.6;
+
+    text-align:center;
+}
+
+
+/* =========================================================
+   FEEDBACK
+========================================================= */
+
+.feedback{
+    min-height:24px;
+
+    margin-top:14px;
+    padding:10px 12px;
+
+    border-radius:12px;
+
+    background:var(--mori);
+
+    color:var(--sogan-dark);
+
+    font-family:'Fredoka';
+    font-size:14px;
+}
+
+
+/* =========================================================
+   STATISTICS
+========================================================= */
+
+.stats{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:10px;
+
+    margin-top:15px;
+}
+
+.stat{
+    padding:13px;
+
+    text-align:center;
+
+    border-radius:13px;
+
+    background:var(--mori-2);
+}
+
+.stat-number{
+    display:block;
+
+    font-family:'Fredoka';
+
+    font-size:22px;
+
+    color:var(--sogan-dark);
+}
+
+.stat-label{
+    font-size:11px;
+    opacity:.7;
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+.quiz-card{
+    margin-bottom:16px;
+
+    padding:22px;
+
+    border-radius:20px;
+
+    background:var(--paper);
+
+    box-shadow:var(--shadow);
+
+    border:1px solid rgba(123,75,39,.15);
+}
+
+.quiz-progress{
+    height:7px;
+
+    margin-bottom:14px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    background:var(--mori-2);
+}
+
+.quiz-progress span{
+    display:block;
+
+    height:100%;
+
+    width:0;
+
+    background:var(--sindur);
+
+    transition:.3s;
+}
+
+.quiz-q{
+    margin-bottom:13px;
+
+    font-family:'Fredoka';
+
+    font-size:17px;
+
+    color:var(--sogan-dark);
+}
+
+.quiz-opts{
+    display:grid;
+    gap:9px;
+}
+
+.opt{
+    width:100%;
+
+    padding:12px 14px;
+
+    text-align:left;
+
+    border:2px solid var(--mori-2);
+
+    border-radius:12px;
+
+    background:var(--mori);
+
+    color:var(--ink);
+
+    font-size:14px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.opt:hover:not([disabled]){
+    border-color:var(--gold);
+
+    transform:translateX(3px);
+}
+
+.opt.correct{
+    background:rgba(62,122,76,.14);
+
+    border-color:var(--ok);
+
+    color:var(--ok);
+}
+
+.opt.wrong{
+    background:rgba(178,58,46,.12);
+
+    border-color:var(--bad);
+
+    color:var(--bad);
+}
+
+.opt[disabled]{
+    cursor:default;
+}
+
+.quiz-explain{
+    display:none;
+
+    margin-top:12px;
+    padding:12px;
+
+    border-radius:12px;
+
+    background:rgba(200,155,60,.12);
+
+    font-size:13px;
+    line-height:1.55;
+}
+
+.quiz-explain.show{
+    display:block;
+}
+
+
+/* =========================================================
+   QUIZ SCORE
+========================================================= */
+
+.quiz-score{
+    padding:20px;
+
+    text-align:center;
+
+    border-radius:18px;
+
+    background:var(--mori-2);
+
+    font-family:'Fredoka';
+
+    font-size:18px;
+
+    color:var(--sogan-dark);
+}
+
+
+/* =========================================================
+   QUIZ RETRY BUTTON
+========================================================= */
+
+.quiz-retry-wrapper{
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:15px;
+}
+
+.quiz-retry-btn{
+    padding:11px 22px;
+
+    border:2px solid var(--sogan);
+
+    border-radius:999px;
+
+    background:var(--paper);
+
+    color:var(--sogan-dark);
+
+    font-family:'Fredoka';
+
+    font-size:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.quiz-retry-btn:hover{
+    background:var(--sogan);
+
+    color:white;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 6px 15px rgba(79,48,24,.2);
+}
+
+.quiz-retry-btn:active{
+    transform:scale(.96);
+}
+
+
+/* =========================================================
+   FINAL MESSAGE
+========================================================= */
+
+.final-message{
+    display:none;
+
+    margin-top:12px;
+
+    text-align:center;
+
+    font-weight:800;
+
+    color:var(--ok);
+}
+
+.final-message.show{
+    display:block;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    padding:30px 20px 0;
+
+    text-align:center;
+
+    font-size:12px;
+
+    opacity:.55;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:700px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .concept-grid{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr 1fr;
+    }
+
+    .stage{
+        height:350px;
+    }
+
+    .hero{
+        padding-top:30px;
+    }
+
+}
+
+@media(max-width:450px){
+
+    .wrap{
+        width:min(100% - 22px,920px);
+    }
+
+    section{
+        padding:35px 0;
+    }
+
+    .studio{
+        padding:15px;
+    }
+
+    .tray{
+        justify-content:center;
+    }
+
+    .motif-btn{
+        width:67px;
+    }
+
+    .stage{
+        height:360px;
+    }
+
+    .hero-stage{
+        height:120px;
+    }
+
+    .hero-motifs{
+        gap:15px;
+    }
+
+    .hero-motifs svg{
+        width:48px;
+    }
+
+}
+
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print{
+
+    .hero-actions,
+    .studio,
+    .quiz-retry-wrapper{
+        display:none;
+    }
+
+    body{
+        background:white;
+    }
+
+    .card,
+    .quiz-card{
+        box-shadow:none;
+        border:1px solid #ddd;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<header class="hero">
+
+    <div class="wrap hero-content">
+
+        <span class="eyebrow">
+            🎨 Bab 1 · Seni Rupa · Kelas 3
+        </span>
+
+        <h1>
+            Mengenal Kesan Ruang
+            <br>
+            lewat Motif Batik
+        </h1>
+
+        <p>
+            Yuk belajar bagaimana ukuran, warna, dan kejelasan
+            motif dapat membuat benda terlihat dekat atau jauh
+            dalam sebuah gambar!
+        </p>
+
+        <div class="hero-actions">
+
+            <button
+                class="hero-btn"
+                onclick="document.getElementById('studioSection').scrollIntoView()">
+
+                🎨 Mulai Bermain
+
+            </button>
+
+            <button
+                class="hero-btn"
+                onclick="speak('Mari belajar mengenal kesan ruang melalui motif batik')">
+
+                🔊 Dengarkan
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-stage">
+
+        <div class="hero-layer">
+
+            <div class="hero-motifs">
+
+                <span>
+
+                    <svg viewBox="0 0 100 100">
+
+                        <circle
+                            cx="50"
+                            cy="50"
+                            r="35"
+                            fill="#E3C077"/>
+
+                        <circle
+                            cx="50"
+                            cy="50"
+                            r="15"
+                            fill="#7B4B27"/>
+
+                    </svg>
+
+                </span>
+
+
+                <span>
+
+                    <svg viewBox="0 0 100 100">
+
+                        <path
+                            d="
+                            M50 5
+                            C80 25 80 65 50 95
+                            C20 65 20 25 50 5Z"
+                            fill="#FBF5E9"/>
+
+                    </svg>
+
+                </span>
+
+
+                <span>
+
+                    <svg viewBox="0 0 100 100">
+
+                        <circle
+                            cx="50"
+                            cy="50"
+                            r="35"
+                            fill="#E3C077"/>
+
+                        <circle
+                            cx="50"
+                            cy="50"
+                            r="12"
+                            fill="#2E4A5E"/>
+
+                    </svg>
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<main class="wrap">
+
+
+<!-- =====================================================
+     KONSEP
+===================================================== -->
+
+<section>
+
+    <div class="section-head">
+
+        <span class="kicker">
+            Ayo Pahami Dulu
+        </span>
+
+        <h2>
+            Tiga Latar dalam Sebuah Karya
+        </h2>
+
+        <p>
+            Posisi benda dalam gambar dapat membuat kita
+            merasakan adanya jarak. Semakin dekat benda,
+            biasanya semakin besar dan jelas.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <div class="card depan">
+
+            <div class="card-icon">
+                🌺
+            </div>
+
+            <h3>
+                Latar Depan
+            </h3>
+
+            <p>
+                Benda berada paling dekat dengan kita.
+                Ukurannya besar, detailnya jelas,
+                dan warnanya lebih cerah.
+            </p>
+
+            <div class="distance-bar">
+                <span></span>
+            </div>
+
+        </div>
+
+
+        <div class="card tengah">
+
+            <div class="card-icon">
+                🍃
+            </div>
+
+            <h3>
+                Latar Tengah
+            </h3>
+
+            <p>
+                Benda berada di antara depan dan belakang.
+                Ukurannya sedang dan warnanya sedikit
+                lebih lembut.
+            </p>
+
+            <div class="distance-bar">
+                <span></span>
+            </div>
+
+        </div>
+
+
+        <div class="card belakang">
+
+            <div class="card-icon">
+                ☁️
+            </div>
+
+            <h3>
+                Latar Belakang
+            </h3>
+
+            <p>
+                Benda berada paling jauh.
+                Ukurannya lebih kecil dan warnanya
+                terlihat lebih pudar.
+            </p>
+
+            <div class="distance-bar">
+                <span></span>
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="concept-box">
+
+        <div class="concept-grid">
+
+
+            <div class="concept-item">
+
+                <strong>
+                    ➕ Ruang Positif
+                </strong>
+
+                Ruang yang ditempati oleh objek
+                atau bentuk utama dalam gambar.
+
+            </div>
+
+
+            <div class="concept-item">
+
+                <strong>
+                    ➖ Ruang Negatif
+                </strong>
+
+                Ruang kosong di sekitar objek
+                yang membantu gambar terlihat lebih
+                seimbang dan jelas.
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INTERACTIVE
+===================================================== -->
+
+<section id="studioSection">
+
+    <div class="section-head">
+
+        <span class="kicker">
+            Waktunya Mencoba
+        </span>
+
+        <h2>
+            Susun Panggung Batikmu
+        </h2>
+
+        <p>
+            Pilih motif batik, kemudian klik salah satu
+            latar panggung. Perhatikan bagaimana ukuran
+            dan warna motif berubah!
+        </p>
+
+    </div>
+
+
+    <div class="studio">
+
+
+        <div class="studio-top">
+
+            <div>
+
+                <h3>
+                    🖌️ Panggung Batik
+                </h3>
+
+                <p>
+                    Pilih motif → klik zona panggung.
+                </p>
+
+            </div>
+
+
+            <button
+                class="reset-btn"
+                id="resetBtn">
+
+                ↺ Ulangi
+
+            </button>
+
+        </div>
+
+
+        <div class="tray-title">
+            Pilih Motif:
+        </div>
+
+
+        <div
+            class="tray"
+            id="tray">
+        </div>
+
+
+        <div
+            class="stage"
+            id="stage">
+
+
+            <div
+                class="zone zone-belakang"
+                data-zone="belakang">
+
+                <span class="zone-label">
+                    ☁️ Latar Belakang
+                </span>
+
+                <span class="zone-hint">
+                    kecil & pudar
+                </span>
+
+            </div>
+
+
+            <div
+                class="zone zone-tengah"
+                data-zone="tengah">
+
+                <span class="zone-label">
+                    🍃 Latar Tengah
+                </span>
+
+                <span class="zone-hint">
+                    ukuran sedang
+                </span>
+
+            </div>
+
+
+            <div
+                class="zone zone-depan"
+                data-zone="depan">
+
+                <span class="zone-label">
+                    🌺 Latar Depan
+                </span>
+
+                <span class="zone-hint">
+                    besar & jelas
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="delete-tip">
+
+            💡 Klik motif yang sudah ditempatkan
+            untuk menghapusnya.
+
+        </div>
+
+
+        <div
+            class="feedback"
+            id="feedback">
+
+            👆 Pilih salah satu motif untuk memulai.
+
+        </div>
+
+
+        <div class="stats">
+
+
+            <div class="stat">
+
+                <span
+                    class="stat-number"
+                    id="statBelakang">
+
+                    0
+
+                </span>
+
+                <span class="stat-label">
+                    Belakang
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span
+                    class="stat-number"
+                    id="statTengah">
+
+                    0
+
+                </span>
+
+                <span class="stat-label">
+                    Tengah
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span
+                    class="stat-number"
+                    id="statDepan">
+
+                    0
+
+                </span>
+
+                <span class="stat-label">
+                    Depan
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUIZ
+===================================================== -->
+
+<section>
+
+
+    <div class="section-head">
+
+        <span class="kicker">
+            Uji Pemahamanmu
+        </span>
+
+        <h2>
+            Kuis Kesan Ruang
+        </h2>
+
+        <p>
+            Pilih jawaban yang paling tepat.
+            Setiap pertanyaan hanya dapat dijawab satu kali.
+        </p>
+
+    </div>
+
+
+    <div id="quizContainer"></div>
+
+
+    <div
+        class="quiz-score"
+        id="quizScore">
+
+        📝 Skor kamu: 0 / 5
+
+    </div>
+
+
+    <!-- TOMBOL ULANGI KUIS -->
+
+    <div class="quiz-retry-wrapper">
+
+        <button
+            class="quiz-retry-btn"
+            id="retryQuizBtn">
+
+            🔄 Ulangi Kuis
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="final-message"
+        id="finalMessage">
+
+        🎉 Hebat! Kamu sudah menyelesaikan semua pertanyaan!
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<footer>
+
+    Media Pembelajaran Interaktif
+    · Mengenal Kesan Ruang
+    · Seni Rupa Kelas 3 Semester 2
+
+</footer>
+
+
+
+<script>
+
+/* =========================================================
+   MOTIF SVG
+========================================================= */
+
+function motifSVG(type, fill){
+
+    const f = fill || "currentColor";
+
+
+    if(type === "bunga"){
+
+        return `
+
+        <svg viewBox="0 0 100 100">
+
+            <g fill="${f}">
+
+                <ellipse
+                    cx="50"
+                    cy="25"
+                    rx="13"
+                    ry="20"/>
+
+                <ellipse
+                    cx="50"
+                    cy="75"
+                    rx="13"
+                    ry="20"/>
+
+                <ellipse
+                    cx="25"
+                    cy="50"
+                    rx="20"
+                    ry="13"/>
+
+                <ellipse
+                    cx="75"
+                    cy="50"
+                    rx="20"
+                    ry="13"/>
+
+                <ellipse
+                    cx="34"
+                    cy="34"
+                    rx="15"
+                    ry="10"
+                    transform="rotate(-45 34 34)"/>
+
+                <ellipse
+                    cx="66"
+                    cy="66"
+                    rx="15"
+                    ry="10"
+                    transform="rotate(-45 66 66)"/>
+
+                <ellipse
+                    cx="66"
+                    cy="34"
+                    rx="15"
+                    ry="10"
+                    transform="rotate(45 66 34)"/>
+
+                <ellipse
+                    cx="34"
+                    cy="66"
+                    rx="15"
+                    ry="10"
+                    transform="rotate(45 34 66)"/>
+
+                <circle
+                    cx="50"
+                    cy="50"
+                    r="13"
+                    fill="#fff"/>
+
+                <circle
+                    cx="50"
+                    cy="50"
+                    r="7"
+                    fill="${f}"/>
+
+            </g>
+
+        </svg>
+
+        `;
+
+    }
+
+
+    if(type === "awan"){
+
+        return `
+
+        <svg viewBox="0 0 100 70">
+
+            <path
+                d="
+                M50 8
+                C62 8 68 18 66 27
+                C78 24 88 32 85 43
+                C92 47 88 59 78 59
+                L20 59
+                C10 59 8 47 16 42
+                C13 31 21 22 32 24
+                C31 14 40 8 50 8Z"
+
+                fill="${f}"/>
+
+        </svg>
+
+        `;
+
+    }
+
+
+    if(type === "kawung"){
+
+        return `
+
+        <svg viewBox="0 0 100 100">
+
+            <g fill="${f}">
+
+                <ellipse
+                    cx="35"
+                    cy="35"
+                    rx="22"
+                    ry="15"
+                    transform="rotate(45 35 35)"/>
+
+                <ellipse
+                    cx="65"
+                    cy="35"
+                    rx="22"
+                    ry="15"
+                    transform="rotate(-45 65 35)"/>
+
+                <ellipse
+                    cx="35"
+                    cy="65"
+                    rx="22"
+                    ry="15"
+                    transform="rotate(-45 35 65)"/>
+
+                <ellipse
+                    cx="65"
+                    cy="65"
+                    rx="22"
+                    ry="15"
+                    transform="rotate(45 65 65)"/>
+
+                <circle
+                    cx="50"
+                    cy="50"
+                    r="9"
+                    fill="#fff"/>
+
+            </g>
+
+        </svg>
+
+        `;
+
+    }
+
+
+    if(type === "daun"){
+
+        return `
+
+        <svg viewBox="0 0 100 100">
+
+            <path
+                d="
+                M50 8
+                C80 25 80 65 50 92
+                C20 65 20 25 50 8Z"
+                fill="${f}"/>
+
+            <path
+                d="M50 15 L50 87"
+                stroke="#fff"
+                stroke-width="3"
+                opacity=".6"/>
+
+        </svg>
+
+        `;
+
+    }
+
+
+    if(type === "bintang"){
+
+        return `
+
+        <svg viewBox="0 0 100 100">
+
+            <polygon
+                points="
+                50,5
+                61,37
+                95,37
+                68,57
+                78,90
+                50,70
+                22,90
+                32,57
+                5,37
+                39,37"
+
+                fill="${f}"/>
+
+        </svg>
+
+        `;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   TEXT TO SPEECH
+========================================================= */
+
+function speak(text){
+
+    if(!("speechSynthesis" in window)){
+
+        return;
+
+    }
+
+
+    speechSynthesis.cancel();
+
+
+    const utterance =
+        new SpeechSynthesisUtterance(text);
+
+
+    utterance.lang = "id-ID";
+
+    utterance.rate = .9;
+
+    utterance.pitch = 1;
+
+
+    speechSynthesis.speak(utterance);
+
+}
+
+
+
+/* =========================================================
+   MOTIFS
+========================================================= */
+
+const motifs = [
+
+    {
+        type:"bunga",
+        label:"Bunga",
+        color:"#C1440E"
+    },
+
+    {
+        type:"awan",
+        label:"Awan",
+        color:"#2E4A5E"
+    },
+
+    {
+        type:"kawung",
+        label:"Kawung",
+        color:"#7B4B27"
+    },
+
+    {
+        type:"daun",
+        label:"Daun",
+        color:"#3E7A4C"
+    },
+
+    {
+        type:"bintang",
+        label:"Bintang",
+        color:"#C89B3C"
+    }
+
+];
+
+
+const tray =
+    document.getElementById("tray");
+
+
+let selectedMotif = null;
+
+
+
+/* =========================================================
+   CREATE MOTIF BUTTON
+========================================================= */
+
+motifs.forEach(motif => {
+
+
+    const button =
+        document.createElement("button");
+
+
+    button.className =
+        "motif-btn";
+
+
+    button.innerHTML =
+        motifSVG(
+            motif.type,
+            motif.color
+        ) +
+
+        `<span>${motif.label}</span>`;
+
+
+    button.addEventListener(
+        "click",
+        ()=>{
+
+
+            document
+                .querySelectorAll(".motif-btn")
+                .forEach(btn =>
+                    btn.classList.remove(
+                        "selected"
+                    )
+                );
+
+
+            button.classList.add(
+                "selected"
+            );
+
+
+            selectedMotif =
+                motif;
+
+
+            feedback.textContent =
+                `✅ Motif "${motif.label}" dipilih. Sekarang klik latar belakang, tengah, atau depan.`;
+
+        }
+    );
+
+
+    tray.appendChild(button);
+
+});
+
+
+
+/* =========================================================
+   STAGE
+========================================================= */
+
+const stage =
+    document.getElementById("stage");
+
+
+const feedback =
+    document.getElementById("feedback");
+
+
+const zoneConfig = {
+
+    belakang:{
+        scale:.48,
+        opacity:.48,
+        size:50,
+        note:
+            "kecil dan pudar karena berada paling jauh"
+    },
+
+    tengah:{
+        scale:.75,
+        opacity:.78,
+        size:60,
+        note:
+            "berukuran sedang dan warnanya lebih lembut"
+    },
+
+    depan:{
+        scale:1.08,
+        opacity:1,
+        size:85,
+        note:
+            "besar, cerah, dan terlihat paling jelas"
+    }
+
+};
+
+
+
+const count = {
+
+    belakang:0,
+
+    tengah:0,
+
+    depan:0
+
+};
+
+
+
+const stats = {
+
+    belakang:
+        document.getElementById(
+            "statBelakang"
+        ),
+
+    tengah:
+        document.getElementById(
+            "statTengah"
+        ),
+
+    depan:
+        document.getElementById(
+            "statDepan"
+        )
+
+};
+
+
+
+/* =========================================================
+   PLACE MOTIF
+========================================================= */
+
+document
+    .querySelectorAll(".zone")
+    .forEach(zone => {
+
+
+        zone.addEventListener(
+            "click",
+            (event)=>{
+
+
+                if(!selectedMotif){
+
+                    feedback.textContent =
+                        "⚠️ Pilih motif terlebih dahulu.";
+
+                    return;
+
+                }
+
+
+                const zoneName =
+                    zone.dataset.zone;
+
+
+                const config =
+                    zoneConfig[zoneName];
+
+
+                const stageRect =
+                    stage.getBoundingClientRect();
+
+
+                const zoneRect =
+                    zone.getBoundingClientRect();
+
+
+                const x =
+                    event.clientX -
+                    stageRect.left;
+
+
+                const y =
+                    event.clientY -
+                    stageRect.top;
+
+
+                const motif =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                motif.className =
+                    "placed-motif";
+
+
+                motif.style.width =
+                    config.size + "px";
+
+
+                motif.style.height =
+                    config.size + "px";
+
+
+                motif.style.left =
+
+                    Math.max(
+                        5,
+                        Math.min(
+                            x - config.size / 2,
+                            stageRect.width -
+                            config.size -
+                            5
+                        )
+                    ) + "px";
+
+
+                motif.style.top =
+
+                    Math.max(
+                        zoneRect.top -
+                        stageRect.top +
+                        25,
+
+                        Math.min(
+                            y - config.size / 2,
+
+                            zoneRect.bottom -
+                            stageRect.top -
+                            config.size
+                        )
+                    ) + "px";
+
+
+                motif.style.opacity =
+                    config.opacity;
+
+
+                motif.style.color =
+                    selectedMotif.color;
+
+
+                motif.innerHTML =
+                    motifSVG(
+                        selectedMotif.type,
+                        selectedMotif.color
+                    );
+
+
+                motif.title =
+                    "Klik untuk menghapus motif";
+
+
+                motif.addEventListener(
+                    "click",
+                    (e)=>{
+
+
+                        e.stopPropagation();
+
+
+                        count[zoneName]--;
+
+
+                        stats[zoneName]
+                            .textContent =
+                            count[zoneName];
+
+
+                        motif.remove();
+
+
+                        feedback.textContent =
+                            `🗑️ Motif dihapus dari latar ${zoneName}.`;
+
+                    }
+                );
+
+
+                stage.appendChild(motif);
+
+
+                count[zoneName]++;
+
+
+                stats[zoneName]
+                    .textContent =
+                    count[zoneName];
+
+
+                feedback.textContent =
+                    `🎉 ${selectedMotif.label} berada di latar ${zoneName}! ${config.note}.`;
+
+            }
+        );
+
+    });
+
+
+
+/* =========================================================
+   RESET STAGE
+========================================================= */
+
+document
+    .getElementById("resetBtn")
+    .addEventListener(
+        "click",
+        ()=>{
+
+
+            document
+                .querySelectorAll(
+                    ".placed-motif"
+                )
+                .forEach(
+                    el => el.remove()
+                );
+
+
+            Object.keys(count)
+                .forEach(key => {
+
+                    count[key] = 0;
+
+                    stats[key]
+                        .textContent = "0";
+
+                });
+
+
+            selectedMotif = null;
+
+
+            document
+                .querySelectorAll(
+                    ".motif-btn"
+                )
+                .forEach(btn =>
+                    btn.classList.remove(
+                        "selected"
+                    )
+                );
+
+
+            feedback.textContent =
+                "🔄 Panggung sudah dibersihkan. Yuk coba lagi!";
+
+        }
+    );
+
+
+
+/* =========================================================
+   QUIZ DATA
+========================================================= */
+
+const quizData = [
+
+    {
+        q:
+            "Bunga batik yang diletakkan di bagian paling bawah gambar akan terlihat...",
+
+        opts:[
+            "Kecil dan pudar",
+            "Besar dan warnanya cerah",
+            "Hilang dari gambar",
+            "Sama seperti latar belakang"
+        ],
+
+        correct:1,
+
+        explain:
+            "Benar! Latar depan adalah bagian yang paling dekat sehingga objek terlihat besar, jelas, dan cerah."
+
+    },
+
+
+    {
+        q:
+            "Motif awan yang berada paling atas gambar biasanya termasuk...",
+
+        opts:[
+            "Latar depan",
+            "Latar tengah",
+            "Latar belakang",
+            "Bukan bagian gambar"
+        ],
+
+        correct:2,
+
+        explain:
+            "Tepat! Latar belakang biasanya menggambarkan benda yang berada paling jauh."
+
+    },
+
+
+    {
+        q:
+            "Ruang di sekitar objek utama yang tidak ditempati oleh objek disebut...",
+
+        opts:[
+            "Ruang positif",
+            "Ruang negatif",
+            "Ruang depan",
+            "Ruang batik"
+        ],
+
+        correct:1,
+
+        explain:
+            "Benar! Ruang negatif adalah ruang kosong di sekitar objek utama."
+
+    },
+
+
+    {
+        q:
+            "Mengapa objek di latar tengah biasanya lebih kecil daripada objek di latar depan?",
+
+        opts:[
+            "Karena objeknya tidak penting",
+            "Karena letaknya lebih jauh",
+            "Karena harus berwarna hitam",
+            "Karena tidak boleh diberi detail"
+        ],
+
+        correct:1,
+
+        explain:
+            "Betul! Semakin jauh posisi objek, biasanya objek terlihat semakin kecil."
+
+    },
+
+
+    {
+        q:
+            "Jika ingin membuat benda terlihat paling dekat dengan kita, sebaiknya benda ditempatkan di...",
+
+        opts:[
+            "Latar belakang",
+            "Latar tengah",
+            "Latar depan",
+            "Di luar gambar"
+        ],
+
+        correct:2,
+
+        explain:
+            "Hebat! Latar depan membuat objek terlihat paling dekat, besar, jelas, dan cerah."
+
+    }
+
+];
+
+
+
+const quizContainer =
+    document.getElementById(
+        "quizContainer"
+    );
+
+
+const quizScore =
+    document.getElementById(
+        "quizScore"
+    );
+
+
+const finalMessage =
+    document.getElementById(
+        "finalMessage"
+    );
+
+
+const retryQuizBtn =
+    document.getElementById(
+        "retryQuizBtn"
+    );
+
+
+let score = 0;
+
+let answered = 0;
+
+
+
+/* =========================================================
+   CREATE QUIZ
+========================================================= */
+
+function createQuiz(){
+
+    quizContainer.innerHTML = "";
+
+
+    quizData.forEach(
+        (item,index)=>{
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "quiz-card";
+
+
+            const progress =
+                (
+                    (index + 1) /
+                    quizData.length
+                ) * 100;
+
+
+            card.innerHTML = `
+
+                <div class="quiz-progress">
+
+                    <span
+                        style="width:${progress}%">
+                    </span>
+
+                </div>
+
+
+                <div class="quiz-q">
+
+                    ${index + 1}.
+                    ${item.q}
+
+                </div>
+
+
+                <div class="quiz-opts">
+
+                    ${item.opts.map(
+                        (option,optIndex)=>`
+
+                        <button
+                            class="opt"
+                            data-index="${optIndex}">
+
+                            ${String.fromCharCode(65+optIndex)}.
+                            ${option}
+
+                        </button>
+
+                        `
+                    ).join("")}
+
+                </div>
+
+
+                <div
+                    class="quiz-explain"
+                    id="explain-${index}">
+
+                    💡 ${item.explain}
+
+                </div>
+
+            `;
+
+
+            quizContainer.appendChild(
+                card
+            );
+
+
+            const options =
+                card.querySelectorAll(
+                    ".opt"
+                );
+
+
+            options.forEach(
+                option => {
+
+
+                    option.addEventListener(
+                        "click",
+                        ()=>{
+
+
+                            if(option.disabled)
+                                return;
+
+
+                            const selected =
+                                Number(
+                                    option.dataset.index
+                                );
+
+
+                            options.forEach(
+                                btn => {
+
+                                    btn.disabled =
+                                        true;
+
+                                }
+                            );
+
+
+                            if(
+                                selected ===
+                                item.correct
+                            ){
+
+                                option.classList
+                                    .add("correct");
+
+                                score++;
+
+                            }
+
+                            else{
+
+                                option.classList
+                                    .add("wrong");
+
+
+                                options[
+                                    item.correct
+                                ]
+                                .classList
+                                .add("correct");
+
+                            }
+
+
+                            document
+                                .getElementById(
+                                    `explain-${index}`
+                                )
+                                .classList
+                                .add("show");
+
+
+                            answered++;
+
+
+                            updateQuizScore();
+
+                        }
+                    );
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+
+/* =========================================================
+   UPDATE SCORE
+========================================================= */
+
+function updateQuizScore(){
+
+    if(answered < quizData.length){
+
+        quizScore.textContent =
+            `📝 Skor kamu: ${score} / ${quizData.length}`;
+
+        return;
+
+    }
+
+
+    finalMessage.classList.add(
+        "show"
+    );
+
+
+    if(score === quizData.length){
+
+        quizScore.textContent =
+            `🏆 SEMPURNA! Skor kamu ${score} / ${quizData.length}`;
+
+    }
+
+    else if(score >= 4){
+
+        quizScore.textContent =
+            `🌟 Sangat bagus! Skor kamu ${score} / ${quizData.length}`;
+
+    }
+
+    else if(score >= 3){
+
+        quizScore.textContent =
+            `👍 Bagus! Skor kamu ${score} / ${quizData.length}`;
+
+    }
+
+    else{
+
+        quizScore.textContent =
+            `💪 Tetap semangat! Skor kamu ${score} / ${quizData.length}`;
+
+    }
+
+}
+
+
+
+/* =========================================================
+   ULANGI KUIS
+========================================================= */
+
+retryQuizBtn.addEventListener(
+    "click",
+    ()=>{
+
+
+        score = 0;
+
+        answered = 0;
+
+
+        finalMessage.classList.remove(
+            "show"
+        );
+
+
+        quizScore.textContent =
+            `📝 Skor kamu: 0 / ${quizData.length}`;
+
+
+        createQuiz();
+
+
+        document
+            .getElementById(
+                "quizContainer"
+            )
+            .scrollIntoView({
+                behavior:"smooth",
+                block:"start"
+            });
+
+
+        speak(
+            "Kuis dimulai kembali. Selamat mengerjakan!"
+        );
+
+    }
+);
+
+
+
+/* =========================================================
+   START QUIZ
+========================================================= */
+
+createQuiz();
+
+</script>
+
+</body>
+</html>
+```
